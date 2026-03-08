@@ -1,14 +1,16 @@
 import pandas as pd
+import os
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
 # Load data
 #data = pd.read_csv("../Data/nlp_data.csv")
+BASE_DIR = os.path.dirname(os.path.dirname(__file__))
+data_path = os.path.join(BASE_DIR, "Data", "resume_data.pkl")
+data = pd.read_pickle(data_path)
 
 # Load NLP model
 model = SentenceTransformer("all-MiniLM-L6-v2")
-
-data = pd.read_pickle("../Data/resume_data.pkl")
 
 # Create embeddings once
 # data["resume_embedding"] = data["full_resume_text"].apply(lambda x: model.encode(x))
