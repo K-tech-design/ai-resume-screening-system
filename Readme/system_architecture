@@ -1,0 +1,34 @@
+## System Architecture
+
+          Resumes Dataset
+                │
+                ▼
+        Data Preprocessing
+                │
+                ▼
+        NLP Feature Generation
+        (Sentence Transformers)
+                │
+                ▼
+        Resume Embeddings
+          (Stored as Pickle)
+                │
+                ▼
+        Hybrid Ranking Engine
+     ┌──────────┬──────────┐
+     │ Skill    │ Domain   │
+     │ Matching │ Matching │
+     └──────────┴──────────┘
+                │
+                ▼
+        Semantic Similarity
+         (Cosine Similarity)
+                │
+                ▼
+         Final Candidate Score
+                │
+                ▼
+          Streamlit Web App
+                │
+                ▼
+        Ranked Candidate List
